@@ -1,0 +1,516 @@
+/* Estilo geral e fonte do Google Fonts */
+body {
+    font-family: 'Patrick Hand', cursive;
+    background-color: #fff; /* Cor de fundo base branca */
+    background-image: linear-gradient(45deg, #ff6b6b 25%, transparent 25%, transparent 75%, #ff6b6b 75%, #ff6b6b), /* Vermelho toalha de piquenique */
+                      linear-gradient(45deg, #ff6b6b 25%, transparent 25%, transparent 75%, #ff6b6b 75%, #ff6b6b);
+    background-size: 40px 40px; /* Aumenta o tamanho dos quadrados */
+    background-position: 0 0, 20px 20px; /* Ajusta o deslocamento para o novo tamanho */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px; /* Adiciona um respiro para os containers não colarem na borda */
+    margin: 0;
+    color: #4a2e1a;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Estilo para o 'embrulho' do conteúdo */
+.content-wrapper {
+    background-color: #faf8f0; /* Cor de papel */
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height: 100%;
+    position: relative; /* MUDANÇA: Necessário para posicionar o botão 'voltar' */
+}
+
+
+/* --- ESTILOS DAS MOLDURAS EXTERNAS --- */
+#intro-screen,
+#main-menu,
+#game-container,
+#completion-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    padding: 15px; /* Espaço entre a borda e o content-wrapper */
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border: 5px solid #d4a373;
+    width: 90%;
+    max-width: 550px;
+}
+
+#intro-screen .story-text {
+    font-size: 1.4em;
+    color: #4a2e1a;
+    margin: 15px 0 25px 0;
+    line-height: 1.5;
+}
+
+#start-story-btn {
+    font-size: 1.8em;
+    padding: 15px 40px;
+    background-color: #60a862;
+    color: white;
+    border: 2px solid #4a834c;
+    box-shadow: 0 4px #4a834c;
+}
+
+#start-story-btn:active {
+    box-shadow: 0 2px #4a834c;
+}
+
+.menu-subtitle {
+    font-size: 1.5em;
+    margin-top: -10px;
+    color: #8a5a44;
+}
+
+#module-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+#module-selection .module-btn {
+    font-size: 1.8em;
+    padding: 15px 40px;
+    background-color: #fff8e1; /* Um amarelo mais claro para os botões */
+    color: #bc6c25;
+    border: 2px solid #dda15e;
+    min-width: 300px;
+    text-align: center;
+}
+
+#module-selection .module-btn.completed {
+    background-color: #a3b18a;
+    border-color: #588157;
+    color: white;
+}
+
+#module-selection .module-btn.completed::after {
+    content: ' ✔️';
+    margin-left: 10px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #bc6c25;
+    margin-bottom: 10px;
+    text-align: center;
+    padding-top: 30px; /* MUDANÇA: Cria espaço para o botão 'Voltar' acima dele */
+}
+
+/* MUDANÇA: Botão posicionado dentro do content-wrapper */
+#back-to-menu-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    color: #8a5a44; /* Cor mais suave */
+    cursor: pointer;
+    z-index: 10;
+    padding: 0;
+}
+
+/* Área da receita, agora simplificada */
+#recipe-area {
+    background-color: #fff;
+    border: 2px dashed #dda15e;
+    border-radius: 10px;
+    padding: 5px;
+    margin-bottom: 20px;
+    min-height: 60px;
+    text-align: center;
+    /* O H1 já cria o espaçamento necessário, então podemos remover o margin-top daqui se houver */
+}
+
+#instruction-text {
+    font-size: 1.6em;
+    margin: 10px;
+}
+
+/* Áreas de Jogo */
+.module-area {
+    padding: 10px 0;
+    min-height: 300px; /* Pode ser um pouco menor agora */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ESTILOS MÓDULO 1 --- */
+#slicing-board {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #deb887;
+    border-radius: 50%;
+    width: 90%;
+    max-width: 300px; /* Reduzindo um pouco para caber melhor */
+    aspect-ratio: 1 / 1;
+}
+
+#game-area-m1 {
+    width: 90%;
+    height: 90%;
+}
+
+#game-area-m1 .pizza-slice {
+    stroke: #5a3a22;
+    stroke-width: 3;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+#game-area-m1 .pizza-slice:hover {
+    filter: brightness(0.9);
+}
+
+#game-area-m1 .pizza-slice-base {
+    fill: #ffdf70;
+}
+
+#game-area-m1 .pizza-slice-painted {
+    fill: #e57373;
+}
+
+#confirm-cuts-btn-m1 {
+    margin-top: 15px;
+    font-size: 1.3em;
+    padding: 10px 20px;
+    background-color: #ef476f;
+    color: white;
+    box-shadow: 0 4px #d12e52;
+}
+
+#confirm-cuts-btn-m1:active {
+    box-shadow: 0 2px #d12e52;
+}
+
+/* --- ESTILOS MÓDULO 2 --- */
+#module-2-area {
+    gap: 20px;
+}
+
+.bowl-container {
+    position: relative;
+    color: #2b2d42; /* Garante que o texto dentro da tigela seja escuro */
+}
+
+#measuring-bowl-m2,
+#mixing-bowl-m3 {
+    width: 200px;
+    height: 150px;
+    border: 5px solid #8d99ae;
+    border-top: none;
+    border-radius: 0 0 100px 100px;
+    background-color: #edf2f4;
+    position: relative;
+    overflow: hidden;
+}
+
+#fill-level-m2,
+#fill-level-m3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: #a2d2ff;
+    transition: height 0.5s ease;
+}
+
+#bowl-text-m2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8em;
+}
+
+#tool-cup-area-m2 button {
+    font-size: 1.8em;
+    padding: 15px 30px;
+    background-color: #ef476f;
+    box-shadow: 0 4px #d12e52;
+}
+
+#tool-cup-area-m2 button:active {
+    box-shadow: 0 2px #d12e52;
+}
+
+/* --- ESTILOS MÓDULO 3 --- */
+#module-3-area {
+    gap: 20px;
+}
+
+#ingredients-m3 {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.ingredient-btn {
+    background-color: #ffd166;
+    box-shadow: 0 4px #e7b33e;
+}
+
+.ingredient-btn:disabled {
+    background-color: #b7b7a4;
+    box-shadow: 0 4px #8a8a7a;
+    cursor: not-allowed;
+}
+
+#answer-options-m3,
+#answer-options-m5 {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.answer-btn {
+    background-color: #06d6a0;
+    box-shadow: 0 4px #05b486;
+}
+
+.answer-btn:active {
+    box-shadow: 0 2px #05b486;
+}
+
+#answer-options-m5 .answer-btn.selected {
+    border: 3px solid #005f48;
+    transform: translateY(0);
+    box-shadow: 0 2px #05b486;
+}
+
+/* --- ESTILOS MÓDULO 4 --- */
+#module-4-area {
+    justify-content: space-around;
+}
+
+#comparison-container-m4 {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 30px;
+    width: 100%;
+}
+
+.fraction-display-m4 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    transition: border-color 0.3s;
+}
+
+.fraction-display-m4.selected-fraction {
+    border-color: #005f48;
+    background-color: #e8f5e9;
+}
+
+.fraction-bar-m4 {
+    width: 80px;
+    height: 200px;
+    border: 3px solid #4a2e1a;
+    background-color: #fefae0;
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.fraction-fill-m4 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #60a862;
+    transition: height 0.5s ease;
+}
+
+.fraction-text-m4 {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+/* --- ESTILOS MÓDULO 5 --- */
+#module-5-area {
+    gap: 20px;
+}
+
+#pizza-display-m5 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #deb887;
+    border-radius: 50%;
+    padding: 15px;
+}
+
+#game-area-m5 .pizza-slice-base {
+    fill: #ffdf70;
+    stroke: #af7c3c;
+    stroke-width: 2;
+}
+
+#game-area-m5 .pizza-slice-fill {
+    fill: #e67777;
+    stroke: #af7c3c;
+    stroke-width: 2;
+}
+
+/* --- CONTROLES GERAIS --- */
+button {
+    font-family: 'Patrick Hand', cursive;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: white;
+    font-size: 1.2em;
+    padding: 10px 15px;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+#controls {
+    text-align: center;
+}
+
+#check-button {
+    background-color: #60a862;
+    box-shadow: 0 4px #4a834c;
+    font-size: 1.5em;
+    padding: 10px 25px;
+    margin-top: 10px;
+}
+
+.reset-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.8em;
+    padding: 3px 7px;
+    background-color: #e57373;
+    box-shadow: 0 2px #c05252;
+}
+
+/* Feedback e Pontuação */
+#feedback-area {
+    height: 40px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+#feedback-text {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.correct {
+    color: #2e7d32;
+}
+
+.incorrect {
+    color: #d32f2f;
+}
+
+#score-area {
+    font-size: 1.2em;
+    text-align: center;
+}
+
+#play-again-btn {
+    font-size: 1.8em;
+    padding: 15px 40px;
+    background-color: #bc6c25;
+    color: white;
+    border: 2px solid #a95f1c;
+    box-shadow: 0 4px #8a4a16;
+}
+
+#play-again-btn:active {
+    box-shadow: 0 2px #8a4a16;
+}
+
+/* --- MEDIA QUERIES PARA CELULAR --- */
+@media screen and (max-width: 500px) {
+    body {
+        padding: 0;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+
+    #intro-screen,
+    #main-menu,
+    #game-container,
+    #completion-screen {
+        width: 100%;
+        min-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+        padding: 10px;
+    }
+    
+    .content-wrapper {
+        padding: 15px;
+    }
+
+    #module-selection .module-btn {
+        min-width: unset;
+        width: 100%;
+        font-size: 1.5em;
+        padding: 15px 20px;
+    }
+
+    .reset-btn {
+        top: 2px;
+        right: 2px;
+        font-size: 0.7em;
+        padding: 2px 5px;
+    }
+}
+
+/* Media Query para telas maiores (tablets, desktops) */
+@media screen and (min-width: 768px) {
+    #intro-screen,
+    #main-menu,
+    #game-container,
+    #completion-screen {
+        max-width: 750px;
+    }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mestre Cuca das Frações</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="intro-screen">
+        <div class="content-wrapper">
+            <h1>Ajude o Mestre Cuca! 👨‍🍳</h1>
+            <p class="story-text">
+                O Mestre Cuca Pierre está em apuros! Ele tem uma grande encomenda de doces, mas suas receitas secretas, que
+                usam frações, estão uma bagunça. Ele precisa de um ajudante inteligente para decifrar as medidas e garantir
+                que tudo saia perfeito.
+                <br><br>
+                <strong>Você aceita o desafio?</strong>
+            </p>
+            <button id="start-story-btn">Ajudar o Chef!</button>
+        </div>
+    </div>
+
+    <div id="main-menu" class="hidden">
+        <div class="content-wrapper">
+            <h1>Mestre Cuca das Frações</h1>
+            <p class="menu-subtitle">Escolha um módulo para começar!</p>
+            <div id="module-selection">
+                <button class="module-btn" data-module="1">Módulo 1: Cortar e Pintar</button>
+                <button class="module-btn" data-module="2">Módulo 2: Medidas</button>
+                <button class="module-btn" data-module="3">Módulo 3: Soma</button>
+                <button class="module-btn" data-module="4">Módulo 4: Comparando</button>
+                <button class="module-btn" data-module="5">Módulo 5: Simplificando</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <div class="content-wrapper">
+            <button id="back-to-menu-btn">⬅️ Voltar ao Menu</button>
+            
+            <div id="recipe-area">
+                <p id="instruction-text">Carregando receita...</p>
+            </div>
+
+            <div id="game-content">
+                <div id="module-1-area" class="module-area hidden">
+                    <div id="slicing-board">
+                        <svg id="game-area-m1" width="300" height="300"></svg>
+                        <button id="reset-m1-button" class="reset-btn" title="Limpar cortes">Resetar</button>
+                    </div>
+                    <button id="confirm-cuts-btn-m1" class="hidden">Confirmar Cortes</button>
+                </div>
+
+                <div id="module-2-area" class="module-area hidden">
+                    <div class="bowl-container">
+                        <div id="measuring-bowl-m2">
+                            <div id="fill-level-m2"></div>
+                        </div>
+                        <p id="bowl-text-m2">0</p>
+                    </div>
+                    <div id="tool-cup-area-m2">
+                        <p>Use o medidor:</p><button id="tool-cup-m2"></button>
+                    </div>
+                    <button id="reset-m2-button" class="reset-btn">Limpar</button>
+                </div>
+
+                <div id="module-3-area" class="module-area hidden">
+                    <div class="bowl-container">
+                        <div id="mixing-bowl-m3">
+                            <div id="fill-level-m3"></div>
+                        </div>
+                    </div>
+                    <div id="ingredients-m3"></div>
+                    <div id="answer-options-m3"></div>
+                </div>
+
+                <div id="module-4-area" class="module-area hidden">
+                    <div id="comparison-container-m4"></div>
+                </div>
+
+                <div id="module-5-area" class="module-area hidden">
+                    <div id="pizza-display-m5">
+                        <svg id="game-area-m5" width="250" height="250"></svg>
+                    </div>
+                    <div id="answer-options-m5"></div>
+                </div>
+            </div>
+
+            <div id="controls">
+                <button id="check-button">Verificar!</button>
+            </div>
+
+            <div id="feedback-area">
+                <p id="feedback-text"></p>
+            </div>
+
+            <div id="score-area">
+                <p>Pontuação: <span id="score">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="completion-screen" class="hidden">
+        <div class="content-wrapper">
+            <h1>Parabéns, Mestre Cuca! 🥳</h1>
+            <p class="menu-subtitle">Você completou todas as receitas!</p>
+            <p id="final-score-text">Sua pontuação final foi: <span id="final-score">0</span></p>
+            <button id="play-again-btn">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
