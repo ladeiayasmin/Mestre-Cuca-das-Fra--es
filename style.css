@@ -1,16 +1,16 @@
 /* Estilo geral e fonte do Google Fonts */
+/* Estilo geral e fonte do Google Fonts */
 body {
     font-family: 'Patrick Hand', cursive;
-    background-color: #fff; /* Cor de fundo base branca */
-    background-image: linear-gradient(45deg, #ff6b6b 25%, transparent 25%, transparent 75%, #ff6b6b 75%, #ff6b6b), /* Vermelho toalha de piquenique */
-                      linear-gradient(45deg, #ff6b6b 25%, transparent 25%, transparent 75%, #ff6b6b 75%, #ff6b6b);
-    background-size: 40px 40px; /* Aumenta o tamanho dos quadrados */
-    background-position: 0 0, 20px 20px; /* Ajusta o deslocamento para o novo tamanho */
+    /* Voltando para a cor de fundo laranja original */
+    background-color: #f4a261;
+    /* Mantendo a textura xadrez de toalha de mesa */
+    background-image: url('https://www.transparenttextures.com/patterns/gplay.png');
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px; /* Adiciona um respiro para os containers não colarem na borda */
+    padding: 20px;
     margin: 0;
     color: #4a2e1a;
     box-sizing: border-box;
@@ -28,13 +28,13 @@ body {
 
 /* Estilo para o 'embrulho' do conteúdo */
 .content-wrapper {
-    background-color: #faf8f0; /* Cor de papel */
+    background-color: #faf8f0;
     border-radius: 10px;
     padding: 20px 30px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     width: 100%;
     height: 100%;
-    position: relative; /* MUDANÇA: Necessário para posicionar o botão 'voltar' */
+    position: relative;
 }
 
 
@@ -47,7 +47,7 @@ body {
     justify-content: center;
     align-items: center;
     background-color: transparent;
-    padding: 15px; /* Espaço entre a borda e o content-wrapper */
+    padding: 15px;
     border-radius: 15px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     border: 5px solid #d4a373;
@@ -92,7 +92,7 @@ body {
 #module-selection .module-btn {
     font-size: 1.8em;
     padding: 15px 40px;
-    background-color: #fff8e1; /* Um amarelo mais claro para os botões */
+    background-color: #fff8e1;
     color: #bc6c25;
     border: 2px solid #dda15e;
     min-width: 300px;
@@ -115,10 +115,9 @@ h1 {
     color: #bc6c25;
     margin-bottom: 10px;
     text-align: center;
-    padding-top: 30px; /* MUDANÇA: Cria espaço para o botão 'Voltar' acima dele */
+    padding-top: 30px;
 }
 
-/* MUDANÇA: Botão posicionado dentro do content-wrapper */
 #back-to-menu-btn {
     position: absolute;
     top: 20px;
@@ -126,13 +125,36 @@ h1 {
     background: none;
     border: none;
     font-size: 1.2em;
-    color: #8a5a44; /* Cor mais suave */
+    color: #8a5a44;
     cursor: pointer;
     z-index: 10;
     padding: 0;
 }
 
-/* Área da receita, agora simplificada */
+.audio-toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: 2px solid #8a5a44;
+    color: #8a5a44;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0;
+    transition: background-color 0.2s;
+}
+
+.audio-toggle-btn:hover {
+    background-color: #fdf5e6;
+}
+
 #recipe-area {
     background-color: #fff;
     border: 2px dashed #dda15e;
@@ -141,7 +163,6 @@ h1 {
     margin-bottom: 20px;
     min-height: 60px;
     text-align: center;
-    /* O H1 já cria o espaçamento necessário, então podemos remover o margin-top daqui se houver */
 }
 
 #instruction-text {
@@ -149,14 +170,18 @@ h1 {
     margin: 10px;
 }
 
-/* Áreas de Jogo */
+#game-container .content-wrapper {
+    background-color: #f5f0e1;
+}
+
 .module-area {
     padding: 10px 0;
-    min-height: 300px; /* Pode ser um pouco menor agora */
+    min-height: 300px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 15px;
 }
 
 /* --- ESTILOS MÓDULO 1 --- */
@@ -168,7 +193,7 @@ h1 {
     background-color: #deb887;
     border-radius: 50%;
     width: 90%;
-    max-width: 300px; /* Reduzindo um pouco para caber melhor */
+    max-width: 300px;
     aspect-ratio: 1 / 1;
 }
 
@@ -209,37 +234,38 @@ h1 {
     box-shadow: 0 2px #d12e52;
 }
 
-/* --- ESTILOS MÓDULO 2 --- */
-#module-2-area {
-    gap: 20px;
+/* --- ESTILOS MÓDULOS 2 & 3 --- */
+.interactive-area-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 .bowl-container {
     position: relative;
-    color: #2b2d42; /* Garante que o texto dentro da tigela seja escuro */
+    color: #2b2d42;
 }
 
 #measuring-bowl-m2,
 #mixing-bowl-m3 {
-    width: 200px;
-    height: 150px;
+    width: 180px;
+    height: 180px;
     border: 5px solid #8d99ae;
-    border-top: none;
-    border-radius: 0 0 100px 100px;
-    background-color: #edf2f4;
+    border-radius: 10px;
+    background-color: #cad2d9;
+    /* ATUALIZADO: Cor de fundo mais escura para melhor contraste */
     position: relative;
     overflow: hidden;
 }
 
-#fill-level-m2,
-#fill-level-m3 {
+#fill-level-m2 {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     height: 0;
     background-color: #a2d2ff;
-    transition: height 0.5s ease;
 }
 
 #bowl-text-m2 {
@@ -261,9 +287,22 @@ h1 {
     box-shadow: 0 2px #d12e52;
 }
 
-/* --- ESTILOS MÓDULO 3 --- */
-#module-3-area {
-    gap: 20px;
+#fill-level-m3 {
+    display: none;
+}
+
+#mixing-bowl-m3 {
+    position: static;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+}
+
+.ingredient-layer {
+    width: 100%;
+    transition: height 0.5s ease-in-out;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    /* NOVO: Borda para separar visualmente as camadas */
 }
 
 #ingredients-m3 {
@@ -309,10 +348,6 @@ h1 {
 }
 
 /* --- ESTILOS MÓDULO 4 --- */
-#module-4-area {
-    justify-content: space-around;
-}
-
 #comparison-container-m4 {
     display: flex;
     justify-content: center;
@@ -363,10 +398,6 @@ h1 {
 }
 
 /* --- ESTILOS MÓDULO 5 --- */
-#module-5-area {
-    gap: 20px;
-}
-
 #pizza-display-m5 {
     display: flex;
     justify-content: center;
@@ -387,6 +418,49 @@ h1 {
     stroke: #af7c3c;
     stroke-width: 2;
 }
+
+
+/* --- ESTILOS MÓDULO 6 --- */
+#discrete-items-container-m6 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 15px;
+    padding: 15px;
+    width: 100%;
+    max-width: 400px;
+    min-height: 250px;
+    background-color: #fefae0;
+    border: 3px dashed #bc6c25;
+    border-radius: 10px;
+    position: relative;
+}
+
+.discrete-item {
+    width: 50px;
+    height: 50px;
+    font-size: 2.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffd166;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    border: 3px solid #e7b33e;
+}
+
+.discrete-item:hover {
+    transform: scale(1.1);
+}
+
+.discrete-item.selected {
+    background-color: #60a862;
+    border-color: #4a834c;
+    transform: scale(1.05);
+}
+
 
 /* --- CONTROLES GERAIS --- */
 button {
@@ -416,6 +490,7 @@ button:active {
     margin-top: 10px;
 }
 
+/* Botão de reset posicionado no canto (Módulos 1 e 6) */
 .reset-btn {
     position: absolute;
     top: 5px;
@@ -424,6 +499,21 @@ button:active {
     padding: 3px 7px;
     background-color: #e57373;
     box-shadow: 0 2px #c05252;
+    color: white;
+    z-index: 5;
+}
+
+/* Botão de reset posicionado abaixo do elemento (Módulos 2 e 3) */
+.reset-btn-module {
+    font-size: 1em;
+    padding: 5px 15px;
+    background-color: #e57373;
+    box-shadow: 0 3px #c05252;
+    color: white;
+}
+
+.reset-btn-module:active {
+    box-shadow: 0 1px #c05252;
 }
 
 /* Feedback e Pontuação */
@@ -464,12 +554,35 @@ button:active {
     box-shadow: 0 2px #8a4a16;
 }
 
+/* Estilos para a tela de conclusão e confetes */
+#completion-screen .content-wrapper {
+    position: relative;
+}
+
+#confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#completion-screen h1,
+#completion-screen .menu-subtitle,
+#completion-screen #final-score-text,
+#completion-screen #play-again-btn {
+    position: relative;
+    z-index: 1;
+}
+
 /* --- MEDIA QUERIES PARA CELULAR --- */
 @media screen and (max-width: 500px) {
     body {
         padding: 0;
     }
-    
+
     h1 {
         font-size: 2em;
     }
@@ -485,9 +598,21 @@ button:active {
         border: none;
         padding: 10px;
     }
-    
+
     .content-wrapper {
         padding: 15px;
+    }
+
+    #back-to-menu-btn {
+        top: 15px;
+        left: 15px;
+    }
+
+    .audio-toggle-btn {
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
     }
 
     #module-selection .module-btn {
@@ -505,12 +630,14 @@ button:active {
     }
 }
 
-/* Media Query para telas maiores (tablets, desktops) */
+/* Media Query para telas maiores */
 @media screen and (min-width: 768px) {
+
     #intro-screen,
     #main-menu,
     #game-container,
     #completion-screen {
         max-width: 750px;
     }
+
 }
